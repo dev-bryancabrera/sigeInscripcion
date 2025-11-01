@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="bCabreraT1.Views.vLogin"
+             Title="Login"
+             BackgroundColor="White">
+
+    <ContentPage.Resources>
+        <!-- Estilo general para etiquetas Label -->
+        <Style x:Key="estiloLabel" TargetType="Label">
+            <Setter Property="FontSize" Value="18"/>
+            <Setter Property="TextColor" Value="White"/>
+            <Setter Property="HorizontalOptions" Value="Center"/>
+            <Setter Property="FontAttributes" Value="Bold"/>
+        </Style>
+
+        <!-- Estilo para las Entradas de texto -->
+        <Style x:Key="estiloEntry" TargetType="Entry">
+            <Setter Property="FontSize" Value="18"/>
+            <Setter Property="TextColor" Value="#1B263B"/>
+            <Setter Property="PlaceholderColor" Value="#5D6D7E"/>
+            <Setter Property="BackgroundColor" Value="#F2F4F8"/>
+            <Setter Property="Margin" Value="20,10"/>
+            <Setter Property="HeightRequest" Value="45"/>
+        </Style>
+
+        <!-- Estilo para el botón -->
+        <Style x:Key="estiloBoton" TargetType="Button">
+            <Setter Property="FontSize" Value="18"/>
+            <Setter Property="TextColor" Value="#FFF"/>
+            <Setter Property="BackgroundColor" Value="#1B263B"/>
+            <Setter Property="CornerRadius" Value="12"/>
+            <Setter Property="Margin" Value="20,20"/>
+            <Setter Property="HeightRequest" Value="50"/>
+        </Style>
+    </ContentPage.Resources>
+
+    <!-- Vista Login -->
+    <VerticalStackLayout
+    VerticalOptions="Center"
+    Spacing="15"
+    Padding="20">
+
+        <Label 
+        Text="Iniciar Sesión"
+        FontSize="28"
+        FontAttributes="Bold"
+        TextColor="#000"
+        HorizontalOptions="Center"/>
+
+        <!-- Imagen del banner -->
+        <Image Source="banner_sige.png"
+           MaximumWidthRequest="400"
+           HorizontalOptions="Center" />
+
+        <Entry 
+        x:Name="txtUsuario"
+        Style="{StaticResource estiloEntry}"
+        Placeholder="Usuario" />
+
+        <Entry 
+        x:Name="txtPassword"
+        Style="{StaticResource estiloEntry}"
+        Placeholder="Contraseña"
+        IsPassword="True" />
+
+        <Button 
+        x:Name="btnLogin"
+        Style="{StaticResource estiloBoton}"
+        Text="Iniciar Sesión"
+        Clicked="btnLogin_Clicked"/>
+
+    </VerticalStackLayout>
+
+</ContentPage>

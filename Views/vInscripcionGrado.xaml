@@ -1,0 +1,321 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="bCabreraT1.Views.vInscripcionGrado"
+             Title="Inscripción Grado"
+             BackgroundColor="White">
+
+    <!-- Estilos -->
+    <ContentPage.Resources>
+        <!-- Título Vista Calificaciones -->
+        <Style x:Key="estiloTitulo" TargetType="Label">
+            <Setter Property="FontSize" Value="26"/>
+            <Setter Property="FontAttributes" Value="Bold"/>
+            <Setter Property="TextColor" Value="#1E90FF"/>
+            <Setter Property="HorizontalOptions" Value="Center"/>
+            <Setter Property="Margin" Value="0,20,0,10"/>
+        </Style>
+
+        <!-- Label de datos a ingresar -->
+        <Style TargetType="Label">
+            <Setter Property="FontSize" Value="16"/>
+            <Setter Property="TextColor" Value="#000"/>
+            <Setter Property="VerticalOptions" Value="Center"/>
+        </Style>
+
+        <!-- Campo de texto para ingresar los valores -->
+        <Style x:Key="estiloEntry" TargetType="Entry">
+            <Setter Property="FontSize" Value="16"/>
+            <Setter Property="TextColor" Value="#1B263B"/>
+            <Setter Property="PlaceholderColor" Value="#5D6D7E"/>
+            <Setter Property="BackgroundColor" Value="#F2F4F8"/>
+            <Setter Property="Margin" Value="5,3"/>
+            <Setter Property="HeightRequest" Value="40"/>
+        </Style>
+
+        <!-- Botón para calcular notas -->
+        <Style x:Key="estiloBoton" TargetType="Button">
+            <Setter Property="FontSize" Value="11"/>
+            <Setter Property="FontAttributes" Value="Bold"/>
+            <Setter Property="TextColor" Value="White"/>
+            <Setter Property="BackgroundColor" Value="#1E90FF"/>
+            <Setter Property="CornerRadius" Value="0"/>
+            <Setter Property="HeightRequest" Value="10"/>
+            <Setter Property="WidthRequest" Value="200"/>
+            <Setter Property="Margin" Value="20,20,20,40"/>
+        </Style>
+
+        <!-- Label en donde muestra las notas finales -->
+        <Style x:Key="estiloResultado" TargetType="Label">
+            <Setter Property="FontSize" Value="18"/>
+            <Setter Property="TextColor" Value="#00BFFF"/>
+            <Setter Property="FontAttributes" Value="Bold"/>
+            <Setter Property="VerticalOptions" Value="Center"/>
+        </Style>
+    </ContentPage.Resources>
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="15">
+
+            <!-- Título Fase A - Grado -->
+            <Label Text="FASE A - GRADO"
+                   FontAttributes="Bold"
+                   FontSize="24"
+                   HorizontalOptions="Center"
+                   TextColor="#003366"/>
+
+            <Label Text="Formulario de registro"
+                   FontSize="16"
+                   HorizontalOptions="Center"/>
+
+            <Label Text="Complete la siguiente información para realizar su inscripción."
+                   FontSize="14"
+                   HorizontalOptions="Center"/>
+
+            <Grid ColumnSpacing="15" Padding="20" HorizontalOptions="FillAndExpand">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+
+                <!-- DATOS PERSONALES -->
+                <!-- Border para encerrar dentro de un cuadro los campos -->
+                <Border Grid.Row="0" Grid.Column="0"
+                    Stroke="#B0B0B0"
+                    StrokeThickness="1"
+                    Background="#00000000"
+                    StrokeShape="RoundRectangle 10"
+                    Padding="15">
+
+                    <Grid RowSpacing="10" ColumnSpacing="10">
+
+                        <!-- Filas -->
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+
+                        <!-- Columnas -->
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="2*"/>
+                            <ColumnDefinition Width="2*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <Label Text="DATOS PERSONALES"
+                                Grid.Row="1"
+                                FontAttributes="Bold"
+                                FontSize="16"
+                                TextColor="#003366"
+                                HorizontalOptions="Center"
+                                VerticalOptions="Center"
+                                BackgroundColor="White"
+                                Padding="10,0"
+                                Margin="0,-50,0,10"/>
+
+                        <!-- Identificación del estudiante -->
+                        <Label Text="Identificación:"
+                           Grid.Row="1" Grid.Column="0"/>
+
+                        <Picker x:Name="pkIdentificacion"
+                            Style="{StaticResource estiloEntry}"
+                            Grid.Row="1" Grid.Column="1">
+                            <Picker.Items>
+                                <x:String>CÉDULA</x:String>
+                                <x:String>PASAPORTE</x:String>
+                            </Picker.Items>
+                        </Picker>
+
+                        <Entry x:Name="txtIdentificacion"
+                           Style="{StaticResource estiloEntry}"
+                           Placeholder="Número"
+                           Keyboard="Numeric"
+                           Grid.Row="1" Grid.Column="2"
+                           TextChanged="txtIdentificacion_TextChanged" />
+
+                        <!-- Apellidos del estudiante -->
+                        <Label Text="Apellidos:"
+                           Grid.Row="2" Grid.Column="0"/>
+
+                        <Entry x:Name="txtAPaterno"
+                           Style="{StaticResource estiloEntry}"
+                           Placeholder="Paterno"
+                           Keyboard="Text"
+                           Grid.Row="2" Grid.Column="1"
+                           TextChanged="txtNombres_TextChanged" />
+
+                        <Entry x:Name="txtAMaterno"
+                           Style="{StaticResource estiloEntry}"
+                           Placeholder="Materno"
+                           Keyboard="Text"
+                           Grid.Row="2" Grid.Column="2"
+                           TextChanged="txtNombres_TextChanged" />
+
+                        <!-- Nombres del estudiante -->
+                        <Label Text="Nombres Completos:"
+                           Grid.Row="3" Grid.Column="0"/>
+
+                        <Entry x:Name="txtNombre"
+                           Style="{StaticResource estiloEntry}"
+                           Keyboard="Text"
+                           Grid.Row="3" Grid.Column="1"
+                           Grid.ColumnSpan="2"
+                           TextChanged="txtNombres_TextChanged" />
+
+                        <!-- Nombres del estudiante -->
+                        <Label Text="Teléfono personal:"
+                           Grid.Row="4" Grid.Column="0"/>
+
+                        <Entry x:Name="txtTelefono"
+                           Style="{StaticResource estiloEntry}"
+                           Keyboard="Numeric"
+                           Grid.Row="4" Grid.Column="1"
+                           TextChanged="txtIdentificacion_TextChanged" />
+
+                        <!-- Confirmar correo del estudiante -->
+                        <Label Text="Correo personal:"
+                           Grid.Row="5" Grid.Column="0"/>
+
+                        <Entry x:Name="txtCorreo"
+                           Style="{StaticResource estiloEntry}"
+                           Keyboard="Text"
+                           Grid.Row="5" Grid.Column="1"
+                           Grid.ColumnSpan="2" />
+
+                        <!-- Confirmacion Correo del estudiante -->
+                        <Label Text="Confirmar correo:"
+                           Grid.Row="6" Grid.Column="0"/>
+
+                        <Entry x:Name="txtCorreoConfirmar"
+                           Style="{StaticResource estiloEntry}"
+                           Keyboard="Text"
+                           Grid.Row="6" Grid.Column="1"
+                           Grid.ColumnSpan="2" />
+
+                    </Grid>
+
+                </Border>
+
+                <!--DATOS DE LA CARRERA-->
+                <Border Grid.Row="1" Grid.Column="0"
+                    Stroke="#B0B0B0" StrokeThickness="0" Background="#00000000" 
+                    StrokeShape="RoundRectangle 10" Padding="25, 10">
+                    <VerticalStackLayout Padding="20" Spacing="15">
+                        <Grid RowSpacing="10" ColumnSpacing="5">
+
+                            <!-- Filas -->
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+
+                            <!-- Columnas -->
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="2*"/>
+                            </Grid.ColumnDefinitions>
+
+                            <!-- Carrera del estudiante -->
+                            <Label Text="Carrera:"
+                               Grid.Row="1" Grid.Column="0" />
+
+                            <Picker x:Name="pkCarrera"
+                                Style="{StaticResource estiloEntry}"
+                                Grid.Row="1" Grid.Column="1">
+                                <Picker.Items>
+                                    <x:String>Seleccione...</x:String>
+                                    <x:String>ADMINISTRACIÓN DE EMPRESAS</x:String>
+                                    <x:String>CIENCIAS DE LA EDUCACIÓN BÁSICA</x:String>
+                                    <x:String>CIENCIAS DE LA EDUCACIÓN INICIAL</x:String>
+                                    <x:String>CONTABILIDAD Y AUDITORÍA</x:String>
+                                    <x:String>DISEÑO DIGITAL</x:String>
+                                    <x:String>ELECTRÓNICA Y AUTOMATIZACIÓN</x:String>
+                                    <x:String>INFORMÁTICA</x:String>
+                                    <x:String>MEDICINA</x:String>
+                                    <x:String>PSICOLOGÍA</x:String>
+                                </Picker.Items>
+                            </Picker>
+
+                            <!-- Modalidad de Carrera del estudiante -->
+                            <Label Text="Modalidad:"
+                                Grid.Row="2" Grid.Column="0" />
+
+                            <Picker x:Name="pkModalidad"
+                                 Style="{StaticResource estiloEntry}"
+                                 Grid.Row="2" Grid.Column="1" >
+                                <Picker.Items>
+                                    <x:String>Seleccione...</x:String>
+                                    <x:String>PRESENCIAL</x:String>
+                                    <x:String>SEMIPRESENCIAL</x:String>
+                                    <x:String>EN LINEA</x:String>
+                                </Picker.Items>
+                            </Picker>
+
+                            <!-- Campus de Carrera del estudiante -->
+                            <Label Text="Campus:"
+                                
+                                Grid.Row="3" Grid.Column="0" />
+
+                            <Picker x:Name="pkCampus"
+                                 Style="{StaticResource estiloEntry}"
+                                 Grid.Row="3" Grid.Column="1" >
+                                <Picker.Items>
+                                    <x:String>Seleccione...</x:String>
+                                    <x:String>Campus Matriz - Francisco Pizarro E4-142 y Marieta de Veintimilla</x:String>
+                                </Picker.Items>
+                            </Picker>
+
+                        </Grid>
+                    </VerticalStackLayout>
+                </Border>
+
+                <VerticalStackLayout Grid.Row="0" Grid.Column="1" 
+                    Grid.RowSpan="2"
+                    VerticalOptions="Center"
+                    HorizontalOptions="End"
+                    WidthRequest="200">
+
+                    <Image Source="informacion_sige.png"
+                           WidthRequest="200" 
+                           HeightRequest="180"
+                           HorizontalOptions="Center"
+                           Aspect="AspectFit"/>
+
+                    <Image Source="enlaces_sige.png"
+                           WidthRequest="200" 
+                           HeightRequest="180"
+                           HorizontalOptions="Center"
+                           Aspect="AspectFit"/>
+
+                </VerticalStackLayout>
+
+                <Label Grid.Row="2" x:Name="lblError"
+                    TextColor="#FF4C4C"
+                    FontSize="16"
+                    HorizontalOptions="Center"/>
+                
+                <Button Grid.Row="3" Grid.Column="0" 
+                    x:Name="btnEnviarInscripcion"
+                    Style="{StaticResource estiloBoton}"
+                    Text="Enviar Inscripción"
+                    Clicked="btnEnviarInscripcion_Clicked"/>
+                
+            </Grid>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
